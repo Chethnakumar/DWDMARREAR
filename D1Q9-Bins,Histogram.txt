@@ -1,0 +1,30 @@
+D1Q9-Bins,Histogram
+
+Implement of the R script using marks scored by a student in his model exam has been 
+sorted as follows: 55, 60, 71, 63, 55, 65, 50, 55,58,59,61,63,65,67,71,72,75. Partition them 
+into three bins by each of the following methods. Plot the data points using histogram. 
+(a) equal-frequency (equi-depth) partitioning (b) equal-width partitioning 
+
+
+
+CODE:
+
+marks <- c(55,60,71,63,55,65,50,55,58,59,61,63,65,67,71,72,75)
+
+#sort
+marks <- sort(marks)
+
+#bin frequency (equal frequency)
+equi_freq <- split(marks, ceiling(seq_along(marks)/6))
+print(paste("equal frequency:", equi_freq))
+
+#equal width
+equi_w <- cut(marks, breaks = 3, include.lowest = TRUE)
+equal_width <- split(marks, equi_w)
+print(paste("equal width:", equal_width))
+
+#histogram
+hist(marks,breaks=3,
+     main="Histogram of marks (3 bins)",
+     xlab="Marks",ylab="Frequency",
+     col="lightblue",border="black")

@@ -1,0 +1,17 @@
+D1Q3-Minmax,z-score
+
+Data Preprocessing :Reduction and Transformation
+Use the two methods below to normalize the following group of data: 200, 300, 400, 600, 
+1000 (a) min-max normalization by setting min = 0 and max = 1 (b) z-score normalization
+
+CODE:
+
+data <- c(200, 300, 400, 600, 1000)
+
+# min_max normalization
+min_max_norm <- (data - min(data)) / (max(data) - min(data))
+print(paste("min-max normalization: ", min_max_norm))
+
+# z-score normalization
+z_score <- (data - mean(data)) / sd(data)
+print(paste("z-score normalization: ", z_score))

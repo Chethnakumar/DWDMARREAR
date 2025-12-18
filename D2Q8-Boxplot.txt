@@ -1,0 +1,20 @@
+D2Q8-Boxplot
+
+Create a Boxplot graph for the relation between "mpg"(miles per galloon) and "cyl"(number 
+of Cylinders) for the dataset "mtcars" available in R Environment.
+
+
+CODE:
+# Load the dataset
+data(mtcars)
+
+# Create a boxplot of mpg vs cyl
+boxplot(mpg ~ as.factor(cyl), data = mtcars,
+        main = "Boxplot of MPG by Number of Cylinders",
+        xlab = "Number of Cylinders",
+        ylab = "Miles per Gallon (mpg)",
+        col = c("lightblue", "lightgreen", "lightpink"),
+        border = "black")
+
+# Optional: add grid for better visualization
+grid(nx = NA, ny = NULL)

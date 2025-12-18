@@ -1,0 +1,38 @@
+D2Q7-Plot
+
+Download the Dataset "water" From R dataset Link.Find out whether there is a linear 
+relation between attributes"mortality" and"hardness" by plot function.Fit the Data into the 
+Linear Regression model.Predict the mortality for the hardness=88
+
+
+CODE:
+# 1. Install and load the HSAUR package (if not already installed)
+install.packages("HSAUR")
+library(HSAUR)
+
+# 2. Load the 'water' dataset
+data("water", package = "HSAUR")
+
+# 3. View the first few rows
+head(water)
+
+# 4. Scatter plot of mortality vs hardness
+plot(mortality ~ hardness, data = water,
+     main = "Mortality vs. Water Hardness",
+     xlab = "Water Hardness (ppm)",
+     ylab = "Mortality (per 100,000)",
+     pch = 19, col = "blue")
+
+# 5. Fit linear regression model
+model <- lm(mortality ~ hardness, data = water)
+
+# 6. Add regression line to plot
+abline(model, col = "red", lwd = 2)
+
+# 7. Display model summary
+summary(model)
+
+# 8. Predict mortality when hardness = 88
+new_data <- data.frame(hardness = 88)
+predicted_mortality <- predict(model, newdata = new_data)
+predicted_mortality

@@ -1,0 +1,22 @@
+D2Q5-Norm's(2)
+
+Let us consider one example to make the calculation method clear. Assume that the 
+minimum and maximum values for the feature F are $50,000 and $100,000 correspondingly. 
+It needs to range F from 0 to 1. In accordance with min-max normalization, v = $80,
+b) Use the two methods below to normalize the following group of data: 200, 300, 400, 600, 
+1000
+ (a) min-max normalization by setting min = 0 and max = 1
+ (b) z-score normalization
+
+
+
+CODE:
+data <- c(200, 300, 400, 600, 1000)
+
+#min max norm
+min_max_norm <- (data - min(data)) / (max(data) - min(data))
+print(paste("minmaxnorm:", min_max_norm))
+
+#z-score norm
+z_score <- scale(data)
+print(paste("z-score:", z_score))

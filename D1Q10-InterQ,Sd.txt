@@ -1,0 +1,24 @@
+D1Q10-InterQ,Sd
+
+Suppose that the speed car is mentioned in different driving style. 
+Regular 78.3 81.8 82 74.2 83.4 84.5 82.9 77.5 80.9 70.6 Speed 
+Calculate the Inter quantile and standard deviation of the given data. 
+
+
+
+CODE:
+
+speed <- c(78.3,81.8,82,74.2,83.4,84.5,82.9,77.5,80.9,70.6)
+
+#sorted
+speed1 <- sort(speed)
+
+#inter quantile
+q1 <- quantile(speed1, 0.25)
+q3 <- quantile(speed1, 0.75)
+inter_quantile <- (q3 - q1)
+print(paste("inter quantile:", inter_quantile))
+
+#standard deviation
+sdv <- sd(speed1)
+print(paste("standard deviation:", sdv))

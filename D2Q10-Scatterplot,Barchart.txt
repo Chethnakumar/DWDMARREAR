@@ -1,0 +1,52 @@
+D2Q10-Scatterplot,Barchart
+
+Implement using R language in which age group of people are affected byblood pressure 
+based on the diabetes dataset show it using scatterplot and bar chart (that is BloodPressure vs 
+Age using dataset “diabetes.csv”)
+
+
+CODE:
+# Install farff package if not already installed
+#install.packages("farff")  
+
+# Load the package
+#library(farff)
+
+# Provide the full path to the ARFF file
+file_path <- "C:/Program Files/Weka-3-8-6/data/diabetes.arff"
+
+# Read the dataset
+diabetes <- readARFF(file_path)
+
+# View first few rows
+head(diabetes)
+
+# Scatter plot: BloodPressure vs Age
+plot(diabetes$age, diabetes$bloodpressure,
+     main = "Scatter Plot: Blood Pressure vs Age",
+     xlab = "Age",
+     ylab = "Blood Pressure",
+     pch = 19, col = "blue")
+
+# Create age groups (bins of 10 years)
+diabetes$AgeGroup <- cut(diabetes$age,
+                         breaks = seq(20, 80, by = 10),
+                         right = FALSE,
+                         labels = c("20-29","30-39","40-49","50-59","60-69","70-79"))
+
+# Load dplyr for aggregation
+library(dplyr)
+
+# Calculate mean BloodPressure by AgeGroup
+bp_by_age <- diabetes %>%
+  group_by(AgeGroup) %>%
+  summarise(AvgBloodPressure = mean(bloodpressure, na.rm = TRUE))
+
+# Bar chart
+barplot(bp_by_age$AvgBloodPressure,
+        names.arg = bp_by_age$AgeGroup,
+        col = "lightgreen",
+        border = "black",
+        main = "Average Blood Pressure by Age Group",
+        xlab = "Age Group",
+        ylab = "Average Blood Pressure")

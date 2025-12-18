@@ -1,0 +1,62 @@
+D1Q2 - M,M,M,Modality,Midpoint,Quartile
+
+Suppose that the data for analysis includes the attribute age. The age values for the data 
+tuples are (in increasing order) 13, 15, 16, 16, 19, 20, 20, 21, 22, 22, 25, 25, 25, 25, 30, 33, 
+33, 35, 35, 35, 35, 36, 40, 45, 46, 52, 70.
+(a) What is the mean of the data? What is the median?
+(b) What is the mode of the data? Comment on the data’s modality (i.e., bimodal, trimodal, 
+etc.).
+(c) What is the midrange of the data?
+(d) Can you find (roughly) the first quartile (Q1) and the third quartile (Q3) of the data?
+
+
+
+ages <- c(13,15,16,16,19,20,20,21,22,22,25,25,25,25,30,33,33,35,35,35,35,36,40,45,46,52,70)
+
+# mean and median
+mean_ages <- mean(ages)
+median_ages <- median(ages)
+print(paste("mean: ", mean_ages))
+print(paste("median: ", median_ages))
+
+# mode and modality
+freq_table <- table(ages)
+max_freq <- max(freq_table)
+mode_ages <- as.numeric(names(freq_table[freq_table == max_freq]))
+
+if(length(mode_ages) == 1)  {
+    modality <- "unimodal"
+} else if (length(mode_ages) == 2) {
+    modality <- "bimodal"
+} else {
+    modality <- "multimodal"
+}
+
+print(paste("mode: ", mode_ages))
+print(paste("modality: ", modality))
+
+# midrange
+midrange = (max(ages) + min(ages))/2
+print(paste("midrange: ", midrange))
+
+# 1st and 3rd quartile
+q1 <- quantile(ages, 0.25)
+q3 <- quantile(ages, 0.75)
+print(paste("1st quartile: ", q1))
+print(paste("3rd quartile: ", q3))
+# Midrange
+midrange <- (max(ages) + min(ages)) / 2
+
+# Quartiles
+Q1 <- quantile(ages, 0.25)
+Q3 <- quantile(ages, 0.75)
+
+# Print results
+print(paste("Mean:", mean_age))
+print(paste("Median:", median_age))
+print("Mode(s):")
+print(mode_age)
+print(paste("Modality:", modality))
+print(paste("Midrange:", midrange))
+print(paste("Q1:", Q1))
+print(paste("Q3:", Q3))

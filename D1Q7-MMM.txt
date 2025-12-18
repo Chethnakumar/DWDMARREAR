@@ -1,0 +1,24 @@
+D1Q7-MMM
+
+The following values are the number of pencils available in the different boxes. Create a 
+vector and find out the mean, median and mode values of set of pencils in the given data. 
+Box1 Box2 Box3 Box4 Box5 Box6 Box7 Box8 Box9 Box10
+9    25   23   12   11   6    7    8    9    10 
+
+
+CODE:
+box <- c(9, 25, 23, 12, 11, 6, 7, 8, 9, 10)
+
+#mean
+meanv <- mean(box)
+print(paste("mean:", meanv))
+
+#median
+medianv <- median(box)
+print(paste("median:", medianv))
+
+#mode
+freq_table <- table(box)
+max_freq <- max(freq_table)
+modev <- as.numeric(names(freq_table[freq_table == max_freq]))
+print(paste("mode:", modev))

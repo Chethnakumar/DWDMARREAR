@@ -1,0 +1,22 @@
+D2Q9-Boxplot
+
+ Assume the Tennis coach wants to determine if any of his team players are scoring   
+      outliers. To visualize the distribution of points scored by his players, then how can he    
+      decide to develop the box plot? Give suitable example using Boxplot visualization   
+      technique.
+
+
+CODE:
+points <- c(12, 15, 14, 20, 22, 13, 16, 35, 18, 19, 14, 50)
+
+# Create boxplot
+boxplot(points,
+        main = "Boxplot of Points Scored by Players",
+        ylab = "Points",
+        col = "lightblue",
+        border = "black",
+        horizontal = FALSE,
+        notch = TRUE)
+
+# Add grid for better visualization
+grid(nx = NA, ny = NULL)

@@ -1,0 +1,32 @@
+D1Q6-Normalization
+
+Suppose that a hospital tested the age and body fat data for 18 randomly selected adults 
+with the following results: 
+(i) Use min-max normalization to transform the value 35 for age onto the range [0.0, 1.0].
+(ii) Use z-score normalization to transform the value 35 for age, where the standard 
+deviation of age is 12.94 years.
+(iii) Use normalization by decimal scaling to transform the value 35 for age. Perform the 
+above functions using R – tool
+
+
+
+CODE:
+age <- c(23,23,27,27,39,41,47,49,50,52,54,54,56,57,58,58,60,61)
+
+#min max normalization
+age_value <- 35
+minv <- min(age)
+maxv <- max(age)
+min_max_norm <- (age_value - minv)/(maxv - minv)
+print(paste("MIN-MAX Normalization: ", min_max_norm))
+
+#z-score normalization
+sd <- 12.94
+meanv <- mean(age)
+z_score <- (age_value - meanv)/sd
+print(paste("Z-Score normalization:", z_score))
+
+#normalization-decimal scaling
+j <- nchar(as.character(maxv))
+decimal_scaled <- age_value/(10^j)
+print(paste("Decimal scaling:", decimal_scaled))

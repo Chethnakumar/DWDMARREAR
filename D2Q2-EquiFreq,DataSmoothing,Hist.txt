@@ -1,0 +1,57 @@
+D2Q2-EquiFreq,DataSmoothing,Hist
+
+D2Q3-MMRange,Boxplot,Inference
+
+Two Maths teachers are comparing how their Year 9 classes performed in the end of year 
+exams. Their results are as follows:
+Class A: 76, 35, 47, 64, 95, 66, 89, 36, 8476,35,47,64,95,66,89,36,84 
+Class B: 51, 56, 84, 60, 59, 70, 63, 66, 5051,56,84,60,59,70,63,66,50 
+(i) Find which class had scored higher mean, median and range.
+(ii) Plot above in boxplot and give the inferences 
+
+
+CODE:
+
+classA <- c(76, 35, 47, 64, 95, 66, 89, 36, 84)
+classB <- c(51, 56, 84, 60, 59, 70, 63, 66, 50)
+
+# Mean
+mean_A <- mean(classA)
+mean_B <- mean(classB)
+if (mean_A > mean_B) {
+  cat("Class A has a higher mean\n")
+} else if (mean_A < mean_B) {
+  cat("Class B has a higher mean\n")
+} else {
+  cat("Both classes have the same mean\n")
+}
+
+# Median
+median_A <- median(classA)
+median_B <- median(classB)
+if (median_A > median_B) {
+  cat("Class A has a higher median\n")
+} else if (median_A < median_B) {
+  cat("Class B has a higher median\n")
+} else {
+  cat("Both classes have the same median\n")
+}
+
+# Range
+range_A <- max(classA) - min(classA)
+range_B <- max(classB) - min(classB)
+if (range_A > range_B) {
+  cat("Class A has a higher range (more variability)\n")
+} else if (range_A < range_B) {
+  cat("Class B has a higher range (more variability)\n")
+} else {
+  cat("Both classes have the same range\n")
+}
+
+#boxplot
+boxplot(classA, classB,
+        names = c("Class A", "Class B"),
+        main = "Boxplot Comparison of Class A and Class B",
+        ylab = "Marks",
+        col = c("lightblue", "lightgreen"))
+

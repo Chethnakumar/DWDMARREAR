@@ -1,0 +1,29 @@
+D1Q1-Median
+The intervals and corresponding frequencies are as follows. age frequency
+1-5. 200 
+5-15 450 
+15-20 300 
+20-50 1500 
+50-80 700 
+80-110 44
+Compute an approximate median value for the data?
+
+# define intervals and frequencies
+intervals <- c("1-5", "5-15", "15-20", "20-50", "50-80", "80-110")
+frequencies <- c(200, 450, 300, 1500, 700, 44)
+
+# midpoint at each interval
+midpoints <- c(3, 10, 17.5, 35, 65, 95)
+
+# cumulative and total frequency
+cum_freq <- cumsum(frequencies)
+tot_freq <- sum(frequencies)
+
+# interval containing median
+median_interval <- intervals[which.max(cum_freq >= tot_freq/2)]
+
+# approx median value
+approx_median <- midpoints[which(intervals == median_interval)]
+
+# output
+cat(" Approx median value: ", approx_median)
